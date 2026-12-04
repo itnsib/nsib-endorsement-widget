@@ -204,9 +204,9 @@ function EndView({ refreshKey, onLoaded }: { refreshKey: number; onLoaded: (at: 
     return () => { live = false; };
   }, [refreshKey, period, onLoaded]);
 
-  /** A number cell. "closed" and zeros render a plain dash (nothing to open). */
+  /** A number cell. Zeros render a plain dash (nothing to open). */
   const cell = (n: number, metric: Metric, person?: string, strong = false) =>
-    n && metric !== "closed" ? (
+    n ? (
       <button type="button" className="tl-cell" onClick={() => setOpened({ metric, person })} title="Show the endorsements">
         <span className={`tl-count ${strong ? "strong" : ""}`}>{n.toLocaleString("en-US")}</span>
       </button>
@@ -226,7 +226,7 @@ function EndView({ refreshKey, onLoaded }: { refreshKey: number; onLoaded: (at: 
         <PeriodPicker period={period} onChange={setPeriod} />
       </div>
       <p className="shrink-0 -mt-1 pb-1 text-[11px] font-medium text-slate-400">
-        Created follows the period · Ongoing is the live backlog (open now, all dates) · Closed has no Zoho source yet
+        Created &amp; Closed follow the period (Closed = completed in the period) · Ongoing is the live backlog (open now, all dates)
       </p>
       {error && <div className="shrink-0 m-1 px-3 py-4 text-[12px] text-rose-700 bg-rose-50/80 rounded-lg">Could not load the data: {error}</div>}
       {loading && !data && (

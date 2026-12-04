@@ -118,6 +118,9 @@ const createdWhere = (from: string, to: string, person?: string) =>
 /** Ongoing: a live backlog — not in a finished stage; the period does not apply (report "IT Endorsement_ongoing"). */
 const ongoingWhere = (person?: string) =>
   `((${handlerClause(person)}) and (Endorsement_Stages not in (${inList(DONE_STAGES)})))`;
+/** Closed: completed endorsements whose Endorsement_Completed_date is in the period (report "Endorsement completed"). */
+const closedWhere = (from: string, to: string, person?: string) =>
+  `(((Endorsement_Stages = 'Endorsement Process completed') and (Endorsement_Completed_date between '${from}' and '${to}')) and (${handlerClause(person)}))`;
 
 // Cache the whole report per date range, briefly, per server instance.
 const CACHE_MS = Number(process.env.CACHE_TTL_SECONDS ?? "300") * 1000;
@@ -130,9 +133,10 @@ export async function getEndReport(period: string, from: string, to: string, for
   if (!force && hit && Date.now() - hit.at < CACHE_MS) return { ...hit.report, period };
   const token = await getAccessToken();
 
-  const [created, ongoing] = await Promise.all([
+  const [created, ongoing, closed] = await Promise.all([
     fetchAll(token, `select Handler from ${MODULE}`, createdWhere(from, to)),
     fetchAll(token, `select Handler from ${MODULE}`, ongoingWhere()),
+    fetchAll(token, `select Handler from ${MODULE}`, closedWhere(from, to)),
   ]);
 
   const counts: { metric: Metric; name: string; n: number }[] = [];
@@ -146,6 +150,7 @@ export async function getEndReport(period: string, from: string, to: string, for
   };
   tally("created", created);
   tally("ongoing", ongoing);
+  tally("closed", closed);
 
   const report = buildReport(period, from, to, counts);
   reportCache.set(key, { at: Date.now(), report });
@@ -154,9 +159,10 @@ export async function getEndReport(period: string, from: string, to: string, for
 
 /** The endorsements behind one number, for the pop-up. person = handler name (none = the whole team). */
 export async function getEndRecords(from: string, to: string, metric: Metric, person?: string): Promise<EndRecord[]> {
-  if (metric === "closed") return []; // No Zoho source yet.
   const token = await getAccessToken();
-  const where = metric === "ongoing" ? ongoingWhere(person) : createdWhere(from, to, person);
+  const where = metric === "ongoing" ? ongoingWhere(person)
+    : metric === "closed" ? closedWhere(from, to, person)
+    : createdWhere(from, to, person);
   const rows = await fetchAll(token,
     `select Name, Enquiry_Name, Endorsement_Date, Type_of_Endorsement, Endorsement_Stages, Endorsement_Number, Insurance_Provider, PREMIUM_AMOUNT, id from ${MODULE}`,
     where);

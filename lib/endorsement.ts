@@ -8,14 +8,15 @@
 //                Endorsement", filtered by Endorsement Date), counted per handler.
 //   • Ongoing  — endorsements NOT in a finished stage, a LIVE backlog that ignores the period
 //                (report "IT Endorsement_ongoing"). Matches that report's current numbers.
-//   • Closed   — no Zoho source yet; always shown blank.
+//   • Closed   — completed endorsements (stage "Endorsement Process completed") whose
+//                Endorsement_Completed_date is in the period (report "Endorsement completed").
 // Only the India endorsement team is shown (Sameeksha, Keerthan, Hardhika); no Dubai handlers.
 
 export type Metric = "created" | "ongoing" | "closed";
 export const METRICS: Metric[] = ["created", "ongoing", "closed"];
 export const METRIC_LABEL: Record<Metric, string> = { created: "Created", ongoing: "Ongoing", closed: "Closed" };
-/** Metrics with a Zoho source (Closed is a placeholder). */
-export const LIVE_METRICS: Metric[] = ["created", "ongoing"];
+/** Metrics with a Zoho source. */
+export const LIVE_METRICS: Metric[] = ["created", "ongoing", "closed"];
 
 /** The endorsement team shown — exact `Handler` picklist values in Zoho. Not shared with any other team. */
 export const TEAM = ["Sameeksha", "Keerthan", "Hardhika"] as const;
@@ -69,7 +70,7 @@ export function buildReport(period: string, from: string, to: string,
   const sum = (k: Metric) => list.reduce((n, r) => n + r[k], 0);
   return {
     period, from, to, rows: list,
-    total: { created: sum("created"), ongoing: sum("ongoing"), closed: 0 },
+    total: { created: sum("created"), ongoing: sum("ongoing"), closed: sum("closed") },
     generatedAt: new Date().toISOString(),
   };
 }
