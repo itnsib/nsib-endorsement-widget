@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Author: Vinodkumar
  * Since: 2026-11-10
  */
@@ -8,10 +8,10 @@ import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import { cookies } from "next/headers";
 import { THIS_WIDGET } from "@/lib/widget-id";
 
-// ── Widget sign-in ───────────────────────────────────────────────────────────
+// â”€â”€ Widget sign-in â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Users live in the shared Neon DB, so one account (and one admin page) covers every widget:
 // each user lists the widgets they may open. Passwords are scrypt-hashed; sessions are random
-// tokens stored hashed. A password is good for 30 days — after that the user signs in with it
+// tokens stored hashed. A password is good for 30 days â€” after that the user signs in with it
 // once more and must choose a new one. New and reset accounts get a temporary password that
 // must be changed on first sign-in.
 
@@ -35,7 +35,7 @@ const LOCK_MINUTES = 15;
 export const MIN_PASSWORD_LENGTH = 8;
 
 /** Every widget a user can be given access to (each app's THIS_WIDGET). */
-export const WIDGET_KEYS = ["bpdmotor", "bpdgeneral", "bpdim", "bpdgmi", "amnonmedical", "ammedical", "endorsement", "claims", "manager", "gmi", "im", "general", "motor", "data", "qc", "ludheen", "retail", "sme", "shilpa"] as const;
+export const WIDGET_KEYS = ["bpdmotor", "bpdgeneral", "bpdim", "bpdgmi", "amnonmedical", "ammedical", "endorsement", "claims", "coordinators", "manager", "gmi", "im", "general", "motor", "data", "qc", "ludheen", "retail", "sme", "shilpa"] as const;
 
 export { THIS_WIDGET };
 
@@ -94,7 +94,7 @@ export async function ensureAuthTables(): Promise<void> {
   tablesReady = true;
 }
 
-// ── Passwords ────────────────────────────────────────────────────────────────
+// â”€â”€ Passwords â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);
@@ -129,7 +129,7 @@ const passwordExpiry = (u: Pick<UserRow, "password_set_at">) =>
 const canOpenThisWidget = (u: Pick<UserRow, "is_admin" | "widgets">) =>
   u.is_admin || u.widgets.includes(THIS_WIDGET);
 
-// ── Sessions ─────────────────────────────────────────────────────────────────
+// â”€â”€ Sessions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
@@ -181,7 +181,7 @@ export async function endSession(): Promise<void> {
   cookies().delete(SESSION_COOKIE);
 }
 
-// ── Sign-in and password change ──────────────────────────────────────────────
+// â”€â”€ Sign-in and password change â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export type SignInResult =
   | { ok: true }
@@ -244,7 +244,7 @@ export async function changePassword(email: string, currentPassword: string, new
   return { ok: true };
 }
 
-// ── Admin: manage users ──────────────────────────────────────────────────────
+// â”€â”€ Admin: manage users â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export type AdminUserView = {
   id: number;
