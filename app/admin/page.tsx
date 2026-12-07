@@ -18,7 +18,7 @@ type User = {
 };
 
 const WIDGET_LABEL: Record<string, string> = {
-  gmi: "GMI", im: "IM", general: "General", motor: "Motor",
+  gmi: "GMI", im: "IM", general: "General", motor: "Motor", amnonmedical: "AM Non-Medical", ammedical: "AM Medical", endorsement: "Endorsement", claims: "Claims", manager: "Manager",
   data: "Data Management", qc: "QC Feedback", ludheen: "Ludheen Desk", retail: "Retail Data Management", sme: "SME Data Management", shilpa: "Dubai Corporate Sales: Shilpa Team", bpdmotor: "BPD Motor",
 };
 
