@@ -35,7 +35,7 @@ const LOCK_MINUTES = 15;
 export const MIN_PASSWORD_LENGTH = 8;
 
 /** Every widget a user can be given access to (each app's THIS_WIDGET). */
-export const WIDGET_KEYS = ["gmi", "im", "general", "motor", "amnonmedical", "ammedical", "endorsement", "claims", "manager", "data", "qc", "ludheen", "retail", "sme", "shilpa", "bpdmotor"] as const;
+export const WIDGET_KEYS = ["bpdmotor", "bpdgeneral", "bpdim", "bpdgmi", "amnonmedical", "ammedical", "endorsement", "claims", "manager", "gmi", "im", "general", "motor", "data", "qc", "ludheen", "retail", "sme", "shilpa"] as const;
 
 export { THIS_WIDGET };
 
