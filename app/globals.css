@@ -970,3 +970,26 @@ body {
   .cal-pop { flex-direction: column; }
   .cal-presets { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #fbcfe8; }
 }
+
+/* NSIB logo spinner — shown while data loads (amber-chrome ring around the logo) */
+.logo-spinner {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+}
+.logo-spinner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 3px solid #e9dfc7;
+  border-top-color: #b45309;
+  animation: logo-spin 0.85s linear infinite;
+}
+.logo-spinner-logo {
+  width: 34px;
+  height: 34px;
+  background: url('/nsib-logo.png') center / contain no-repeat;
+}
+@keyframes logo-spin { to { transform: rotate(360deg); } }
