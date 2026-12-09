@@ -8,10 +8,10 @@ import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import { cookies } from "next/headers";
 import { THIS_WIDGET } from "@/lib/widget-id";
 
-// â”€â”€ Widget sign-in â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Widget sign-in ───────────────────────────────────────────────────────────
 // Users live in the shared Neon DB, so one account (and one admin page) covers every widget:
 // each user lists the widgets they may open. Passwords are scrypt-hashed; sessions are random
-// tokens stored hashed. A password is good for 30 days â€” after that the user signs in with it
+// tokens stored hashed. A password is good for 30 days — after that the user signs in with it
 // once more and must choose a new one. New and reset accounts get a temporary password that
 // must be changed on first sign-in.
 
@@ -94,7 +94,7 @@ export async function ensureAuthTables(): Promise<void> {
   tablesReady = true;
 }
 
-// â”€â”€ Passwords â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Passwords ────────────────────────────────────────────────────────────────
 
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);
@@ -129,7 +129,7 @@ const passwordExpiry = (u: Pick<UserRow, "password_set_at">) =>
 const canOpenThisWidget = (u: Pick<UserRow, "is_admin" | "widgets">) =>
   u.is_admin || u.widgets.includes(THIS_WIDGET);
 
-// â”€â”€ Sessions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Sessions ─────────────────────────────────────────────────────────────────
 
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
@@ -181,7 +181,7 @@ export async function endSession(): Promise<void> {
   cookies().delete(SESSION_COOKIE);
 }
 
-// â”€â”€ Sign-in and password change â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Sign-in and password change ──────────────────────────────────────────────
 
 export type SignInResult =
   | { ok: true }
@@ -244,7 +244,7 @@ export async function changePassword(email: string, currentPassword: string, new
   return { ok: true };
 }
 
-// â”€â”€ Admin: manage users â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Admin: manage users ──────────────────────────────────────────────────────
 
 export type AdminUserView = {
   id: number;

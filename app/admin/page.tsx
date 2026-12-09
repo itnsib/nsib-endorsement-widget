@@ -102,7 +102,7 @@ export default function AdminPage() {
               <p className="text-[12px] text-slate-500 mt-1">Who can sign in, and which widgets they can open</p>
             </div>
           </div>
-          <a href="/" className="text-[12.5px] font-semibold text-slate-600 hover:text-slate-900">â† Back to widget</a>
+          <a href="/" className="text-[12.5px] font-semibold text-slate-600 hover:text-slate-900">← Back to widget</a>
         </header>
 
         {error && <p className="text-[12.5px] text-rose-700 bg-rose-50 rounded-lg px-3 py-2">{error}</p>}
@@ -123,7 +123,7 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* â”€â”€ Add a user â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── Add a user ─────────────────────────────────────────── */}
         <form onSubmit={addUser} className="flex flex-wrap items-end gap-3 bg-white/60 rounded-xl px-4 py-3">
           <label className="text-[11.5px] font-semibold text-slate-600 flex flex-col gap-1">
             Name
@@ -153,7 +153,7 @@ export default function AdminPage() {
           <button type="submit" disabled={busy} className="auth-btn px-4">Add user</button>
         </form>
 
-        {/* â”€â”€ Users â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── Users ──────────────────────────────────────────────── */}
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
@@ -171,7 +171,7 @@ export default function AdminPage() {
                   <tr key={u.id} className={`border-t border-slate-200/60 ${u.active ? "" : "opacity-50"}`}>
                     <td className="px-3 py-2">
                       <div className="font-semibold text-slate-800">
-                        {u.name || "â€“"}
+                        {u.name || "–"}
                         {u.isAdmin && <span className="ml-2 text-[10px] font-bold text-white bg-slate-600 rounded-full px-2 py-0.5">ADMIN</span>}
                         {!u.active && <span className="ml-2 text-[10px] font-bold text-white bg-rose-600 rounded-full px-2 py-0.5">DISABLED</span>}
                       </div>

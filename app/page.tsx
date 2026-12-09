@@ -15,10 +15,10 @@ import {
 const REFRESH_MS = 10 * 60 * 1000;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-const money = (n: number | null) => (n ? `AED ${Math.round(n).toLocaleString("en-US")}` : "â€”");
+const money = (n: number | null) => (n ? `AED ${Math.round(n).toLocaleString("en-US")}` : "—");
 const day = (d: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
-  return m ? `${m[3]} ${MONTHS[Number(m[2]) - 1].slice(0, 3)} ${m[1]}` : d || "â€”";
+  return m ? `${m[3]} ${MONTHS[Number(m[2]) - 1].slice(0, 3)} ${m[1]}` : d || "—";
 };
 
 /** The name of a period, e.g. "This week", "November 2026", "Q3 2026", "Year 2025". */
@@ -37,11 +37,11 @@ const periodLabel = (p: string): string => {
   if (from.endsWith("-01") && to === isoDay(fy, fm + 1, 0)) return `${MONTHS[fm]} ${fy}`;
   return "Custom range";
 };
-/** The dates a period covers, e.g. "24 Nov 2026 â€“ 30 Nov 2026" (one date for a single day). */
+/** The dates a period covers, e.g. "24 Nov 2026 – 30 Nov 2026" (one date for a single day). */
 const rangeLabel = (p: string): string => {
   const r = periodRange(p);
   if (!r) return p;
-  return r[0] === r[1] ? day(r[0]) : `${day(r[0])} â€“ ${day(r[1])}`;
+  return r[0] === r[1] ? day(r[0]) : `${day(r[0])} – ${day(r[1])}`;
 };
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const isoDay = (y: number, m: number, d: number) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
@@ -126,11 +126,11 @@ function PeriodPicker({ period, onChange }: { period: string; onChange: (p: stri
             </div>
             <div className="cal-main">
               <div className="cal-head">
-                <button type="button" className="cal-nav" onClick={() => shift(-12)} aria-label="Previous year">Â«</button>
-                <button type="button" className="cal-nav" onClick={() => shift(-1)} aria-label="Previous month">â€¹</button>
+                <button type="button" className="cal-nav" onClick={() => shift(-12)} aria-label="Previous year">«</button>
+                <button type="button" className="cal-nav" onClick={() => shift(-1)} aria-label="Previous month">‹</button>
                 <button type="button" className="cal-title" onClick={wholeMonth} title="Select the whole month">{MONTHS[view.m]} {view.y}</button>
-                <button type="button" className="cal-nav" onClick={() => shift(1)} aria-label="Next month">â€º</button>
-                <button type="button" className="cal-nav" onClick={() => shift(12)} aria-label="Next year">Â»</button>
+                <button type="button" className="cal-nav" onClick={() => shift(1)} aria-label="Next month">›</button>
+                <button type="button" className="cal-nav" onClick={() => shift(12)} aria-label="Next year">»</button>
               </div>
               <table className="cal-grid" onMouseLeave={() => setHover(null)}>
                 <thead><tr>{WEEKDAYS.map((w) => <th key={w}>{w}</th>)}</tr></thead>
@@ -155,7 +155,7 @@ function PeriodPicker({ period, onChange }: { period: string; onChange: (p: stri
                 </tbody>
               </table>
               <div className="cal-foot">
-                <span className="cal-draft">{start && !end ? `${day(start)} â€“ pick the end day` : draft}</span>
+                <span className="cal-draft">{start && !end ? `${day(start)} – pick the end day` : draft}</span>
                 <div className="flex gap-2">
                   <button type="button" className="filter-clear" onClick={() => setOpen(false)}>Cancel</button>
                   <button type="button" className="filter-done" disabled={!start}
@@ -171,7 +171,7 @@ function PeriodPicker({ period, onChange }: { period: string; onChange: (p: stri
   );
 }
 
-/** First letter of the enquiry name, Aâ€“Z, or "#" for anything else. */
+/** First letter of the enquiry name, A–Z, or "#" for anything else. */
 const initial = (r: EndRecord) => { const c = (r.enquiry ?? "").trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : "#"; };
 
 type Pick = { metric: Metric; person?: string };
@@ -210,7 +210,7 @@ function EndView({ refreshKey, onLoaded }: { refreshKey: number; onLoaded: (at: 
       <button type="button" className="tl-cell" onClick={() => setOpened({ metric, person })} title="Show the endorsements">
         <span className={`tl-count ${strong ? "strong" : ""}`}>{n.toLocaleString("en-US")}</span>
       </button>
-    ) : <span className="text-slate-300">â€”</span>;
+    ) : <span className="text-slate-300">—</span>;
 
   return (
     <div className="flex flex-col flex-1 min-h-0 px-3 pb-3">
@@ -226,16 +226,16 @@ function EndView({ refreshKey, onLoaded }: { refreshKey: number; onLoaded: (at: 
         <PeriodPicker period={period} onChange={setPeriod} />
       </div>
       <p className="shrink-0 -mt-1 pb-1 text-[11px] font-medium text-slate-400">
-        Created &amp; Closed follow the period (Closed = completed in the period) Â· Ongoing is the live backlog (open now, all dates)
+        Created &amp; Closed follow the period (Closed = completed in the period) · Ongoing is the live backlog (open now, all dates)
       </p>
       {error && <div className="shrink-0 m-1 px-3 py-4 text-[12px] text-rose-700 bg-rose-50/80 rounded-lg">Could not load the data: {error}</div>}
       {loading && !data && (
         <div className="flex flex-col items-center justify-center gap-2 py-12">
           <div className="logo-spinner" aria-label="Loading"><span className="logo-spinner-ring" /><span className="logo-spinner-logo" /></div>
-          <p className="loader-text text-[12px] font-semibold">Fetching endorsement dataâ€¦</p>
+          <p className="loader-text text-[12px] font-semibold">Fetching endorsement data…</p>
         </div>
       )}
-      {loading && data && <p className="shrink-0 pb-1 text-[11.5px] font-semibold text-amber-600">Updatingâ€¦</p>}
+      {loading && data && <p className="shrink-0 pb-1 text-[11.5px] font-semibold text-amber-600">Updating…</p>}
       {data && (
         <div className="leads-block dm-scroll flex-1 min-h-0" style={{ overflow: "auto" }}>
           <table className="dm-table leads-table tl-table">
@@ -327,7 +327,7 @@ function EndPopup({ pick, period, onClose }: { pick: Pick; period: string; onClo
   const scope = isOngoing
     ? "Open now (all dates)"
     : (/^\d{4}(-\d{2}|-Q\d)?$/.test(period) ? periodLabel(period) : `${periodLabel(period)} (${rangeLabel(period)})`);
-  const where = [pick.person ?? "All handlers", METRIC_LABEL[pick.metric], scope].join(" Â· ");
+  const where = [pick.person ?? "All handlers", METRIC_LABEL[pick.metric], scope].join(" · ");
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-slate-900/30 backdrop-blur-[2px]" onClick={onClose}>
@@ -336,21 +336,21 @@ function EndPopup({ pick, period, onClose }: { pick: Pick; period: string; onClo
         onClick={(e) => e.stopPropagation()}>
         <div className="clients-head flex items-start justify-between gap-3 px-5 pt-4 pb-3">
           <div className="min-w-0">
-            <div className="text-[15px] font-extrabold truncate text-[#111827]">Endorsement â€” {METRIC_LABEL[pick.metric].toLowerCase()}</div>
+            <div className="text-[15px] font-extrabold truncate text-[#111827]">Endorsement — {METRIC_LABEL[pick.metric].toLowerCase()}</div>
             <div className="text-[12px] text-slate-500 mt-0.5">
               {where}
               {result ? (narrowed
-                ? ` Â· ${shown.length.toLocaleString("en-US")} of ${result.total.toLocaleString("en-US")} match`
-                : ` Â· ${result.total.toLocaleString("en-US")} ${result.total === 1 ? "endorsement" : "endorsements"}`) : ""}
+                ? ` · ${shown.length.toLocaleString("en-US")} of ${result.total.toLocaleString("en-US")} match`
+                : ` · ${result.total.toLocaleString("en-US")} ${result.total === 1 ? "endorsement" : "endorsements"}`) : ""}
             </div>
           </div>
-          <button onClick={onClose} className="shrink-0 text-slate-400 hover:text-slate-700 text-[22px] leading-none px-1" aria-label="Close">Ã—</button>
+          <button onClick={onClose} className="shrink-0 text-slate-400 hover:text-slate-700 text-[22px] leading-none px-1" aria-label="Close">×</button>
         </div>
 
         {result && result.total > 0 && (
           <div className="px-5 pb-2.5 flex items-center gap-2">
             <input value={query} onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search enquiry, endorsement no, type, insurerâ€¦"
+              placeholder="Search enquiry, endorsement no, type, insurer…"
               aria-label="Search endorsements" className="clients-search flex-1 min-w-0" />
             <div className="relative shrink-0">
               <button type="button" onClick={() => setFilterOpen((o) => !o)}
@@ -399,7 +399,7 @@ function EndPopup({ pick, period, onClose }: { pick: Pick; period: string; onClo
           {!result && !error && (
             <div className="flex flex-col items-center justify-center gap-2 py-12">
               <div className="logo-spinner" aria-label="Loading"><span className="logo-spinner-ring" /><span className="logo-spinner-logo" /></div>
-              <p className="loader-text text-[12px] font-semibold">Fetchingâ€¦</p>
+              <p className="loader-text text-[12px] font-semibold">Fetching…</p>
             </div>
           )}
           {result && (
@@ -419,10 +419,10 @@ function EndPopup({ pick, period, onClose }: { pick: Pick; period: string; onClo
                 {shown.map((r, i) => (
                   <tr key={`${r.link}-${i}`} className="cursor-pointer" onClick={() => window.open(r.link, "_blank", "noopener")} title="Open in Zoho CRM">
                     <td className="whitespace-nowrap">{day(r.date)}</td>
-                    <td className="whitespace-nowrap">{r.endorsementNo || "â€”"}</td>
+                    <td className="whitespace-nowrap">{r.endorsementNo || "—"}</td>
                     <td className="name">{r.enquiry || "(no name)"}</td>
-                    <td className="whitespace-nowrap">{r.type || "â€”"}</td>
-                    <td className="whitespace-nowrap">{r.number || "â€”"}</td>
+                    <td className="whitespace-nowrap">{r.type || "—"}</td>
+                    <td className="whitespace-nowrap">{r.number || "—"}</td>
                     <td className="num whitespace-nowrap">{money(r.premium)}</td>
                     <td><span className={`status-pill stand-${stageStanding(r.stage)}`}>{r.stage || "No stage"}</span></td>
                   </tr>
@@ -483,7 +483,7 @@ export default function Page() {
                 </h1>
                 <p className="text-[11px] sm:text-[13px] font-medium text-slate-500 mt-0.5 sm:mt-1 truncate">
                   Endorsements created and ongoing, per handler
-                  {updated ? ` Â· Updated ${updated}` : ""}
+                  {updated ? ` · Updated ${updated}` : ""}
                 </p>
               </div>
 
