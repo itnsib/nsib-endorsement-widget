@@ -20,6 +20,7 @@ type User = {
 const WIDGET_LABEL: Record<string, string> = {
   bpdmotor: "BPD Motor", bpdgeneral: "BPD General", bpdim: "BPD IM", bpdgmi: "BPD GMI", amnonmedical: "AM Non-Medical", ammedical: "AM Medical", endorsement: "Endorsement", claims: "Claims", coordinators: "Coordinators", manager: "Manager",
   gmi: "GMI", im: "IM", general: "General", motor: "Motor", data: "Data Management", qc: "QC Feedback", ludheen: "Ludheen Desk", retail: "Retail Data Management", sme: "SME Data Management", shilpa: "Dubai Corporate Sales: Shilpa Team",
+  sales_handler: "Sales Handler",
 };
 
 const fmtDate = (iso: string) =>
