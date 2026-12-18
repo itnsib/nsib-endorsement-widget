@@ -34,6 +34,7 @@ export const DONE_STAGES = [
   "Request Withdrawn by the client",
   "Rejected by Insurance Company",
   "No Response from client and Sales",
+  "Stagnant",
 ];
 
 export type EndRow = { name: string; created: number; ongoing: number; closed: number };
@@ -57,6 +58,8 @@ export type EndRecord = {
   number: string;
   provider: string;
   premium: number | null;
+  /** Last Modified Time (ISO) of the endorsement record. */
+  lastModified: string;
   link: string;
 };
 

@@ -20,6 +20,13 @@ const day = (d: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
   return m ? `${m[3]} ${MONTHS[Number(m[2]) - 1].slice(0, 3)} ${m[1]}` : d || "—";
 };
+/** An ISO datetime as "17 Dec 2026, 16:11" (Dubai time, as Zoho sends it); "—" if blank. */
+const stamp = (s: string) => {
+  if (!s) return "—";
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return day(s);
+  return d.toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+};
 
 /** The name of a period, e.g. "This week", "November 2026", "Q3 2026", "Year 2025". */
 const periodLabel = (p: string): string => {
@@ -413,6 +420,7 @@ function EndPopup({ pick, period, onClose }: { pick: Pick; period: string; onClo
                   <th>Endorsement Number</th>
                   <th className="num">Premium</th>
                   <th>Stage</th>
+                  <th>Last Modified</th>
                 </tr>
               </thead>
               <tbody>
@@ -425,10 +433,11 @@ function EndPopup({ pick, period, onClose }: { pick: Pick; period: string; onClo
                     <td className="whitespace-nowrap">{r.number || "—"}</td>
                     <td className="num whitespace-nowrap">{money(r.premium)}</td>
                     <td><span className={`status-pill stand-${stageStanding(r.stage)}`}>{r.stage || "No stage"}</span></td>
+                    <td className="whitespace-nowrap">{stamp(r.lastModified)}</td>
                   </tr>
                 ))}
                 {shown.length === 0 && (
-                  <tr><td colSpan={7} className="py-6 text-center text-slate-400">No endorsements match.</td></tr>
+                  <tr><td colSpan={8} className="py-6 text-center text-slate-400">No endorsements match.</td></tr>
                 )}
               </tbody>
             </table>

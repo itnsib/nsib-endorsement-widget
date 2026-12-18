@@ -164,17 +164,18 @@ export async function getEndRecords(from: string, to: string, metric: Metric, pe
     : metric === "closed" ? closedWhere(from, to, person)
     : createdWhere(from, to, person);
   const rows = await fetchAll(token,
-    `select Name, Enquiry_Name, Endorsement_Date, Type_of_Endorsement, Endorsement_Stages, Endorsement_Number, Insurance_Provider, PREMIUM_AMOUNT, id from ${MODULE}`,
+    `select Name, Enquiry_Name.Deal_Name, Endorsement_Date, Type_of_Endorsement, Endorsement_Stages, Endorsement_Number, Insurance_Provider, PREMIUM_AMOUNT, Modified_Time, id from ${MODULE}`,
     where);
   return rows.map((d): EndRecord => ({
     date: text(d.Endorsement_Date),
     endorsementNo: text(d.Name),
-    enquiry: text(d.Enquiry_Name),
+    enquiry: text(d["Enquiry_Name.Deal_Name"]),
     type: text(d.Type_of_Endorsement),
     stage: text(d.Endorsement_Stages),
     number: text(d.Endorsement_Number),
     provider: text(d.Insurance_Provider),
     premium: amount(d.PREMIUM_AMOUNT),
+    lastModified: text(d.Modified_Time),
     link: `https://crm.zoho.${DC}/crm/${ZOHO_ORG_DOMAIN}/tab/${MODULE}/${text(d.id)}`,
   })).sort((a, b) => b.date.localeCompare(a.date));
 }
