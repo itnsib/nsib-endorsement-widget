@@ -118,9 +118,15 @@ const createdWhere = (from: string, to: string, person?: string) =>
 /** Ongoing: a live backlog — not in a finished stage; the period does not apply (report "IT Endorsement_ongoing"). */
 const ongoingWhere = (person?: string) =>
   `((${handlerClause(person)}) and (Endorsement_Stages not in (${inList(DONE_STAGES)})))`;
-/** Closed: completed endorsements whose Endorsement_Completed_date is in the period (report "Endorsement completed"). */
+/**
+ * Closed: finished endorsements in the period. Two kinds:
+ *  - Completed: stage "Endorsement Process completed", bucketed by Endorsement_Completed_date.
+ *  - Stagnant: stage "Stagnant" (no completion date), bucketed by Modified_Time — when it went stagnant.
+ */
 const closedWhere = (from: string, to: string, person?: string) =>
-  `(((Endorsement_Stages = 'Endorsement Process completed') and (Endorsement_Completed_date between '${from}' and '${to}')) and (${handlerClause(person)}))`;
+  `((((Endorsement_Stages = 'Endorsement Process completed') and (Endorsement_Completed_date between '${from}' and '${to}')) `
+  + `or ((Endorsement_Stages = 'Stagnant') and (Modified_Time between '${from}T00:00:00+04:00' and '${to}T23:59:59+04:00'))) `
+  + `and (${handlerClause(person)}))`;
 
 // Cache the whole report per date range, briefly, per server instance.
 const CACHE_MS = Number(process.env.CACHE_TTL_SECONDS ?? "300") * 1000;
